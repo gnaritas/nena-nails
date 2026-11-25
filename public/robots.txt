@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /open
+
+Sitemap: https://nena-nails-demo.up.railway.app/sitemap.xml
