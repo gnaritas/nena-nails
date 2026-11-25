@@ -66,7 +66,7 @@ a:hover{color:var(--gold)}
 .worksec{background:var(--ivory);padding:72px 0 64px}
 .workgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .work{min-width:0}
-.work img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;box-shadow:0 3px 14px rgba(37,26,26,.18)}
+.work img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;box-shadow:0 3px 14px rgba(37,26,26,.18)}
 
 /* facts cards */
 .facts{background:var(--paper);padding:64px 0 56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -192,7 +192,7 @@ a:hover{color:var(--gold)}
   .worksec,.facts,.story,.menupeek,.menufull,.prose,.faq,.mapsec,.formsec,.ctaband{padding-top:48px;padding-bottom:44px}
   .mapwrap iframe{height:300px}
   .workgrid{grid-template-columns:1fr}
-  .work img{aspect-ratio:4/5}
+  .work img{aspect-ratio:4/5;height:auto}
   .mrow{grid-template-columns:1fr auto;gap:4px 14px}
   .mdur{grid-column:2;grid-row:2;justify-self:end}
   .mp{grid-column:2;grid-row:1}

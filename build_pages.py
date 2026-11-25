@@ -283,7 +283,7 @@ HOURS_TABLE = ('<dl class="hours">' + "".join(
 def map_sec(h2, side_p):
     return ('<section class="mapsec"><div class="mapgridwrap"><div class="mapwrap">'
             '<iframe title="Map of ' + esc(NAP) + '" src="' + esc(MAPSRC) +
-            '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
+            '" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
             '<div class="mapside"><h2>' + h2 + "</h2>" + side_p +
             '<p class="addrline">Nena Nails<br>5045 Virginia Beach Blvd, Suite 105<br>Virginia Beach, VA 23462</p>'
             '<p><a class="btn ghost" href="https://www.google.com/maps?q=' + MAPQ +
@@ -298,9 +298,9 @@ PHOTOS = [
 def photo(idx, cls=""):
     src, alt = PHOTOS[idx]
     return ('<figure class="work ' + cls + '"><img src="/' + src + '" alt="' + esc(alt) +
-            '" width="768" height="1024" loading="lazy"></figure>') if src in ("img/p1.jpg", "img/p2.jpg") else \
+            '" width="768" height="1024"></figure>') if src in ("img/p1.jpg", "img/p2.jpg") else \
            ('<figure class="work ' + cls + '"><img src="/' + src + '" alt="' + esc(alt) +
-            '" width="860" height="' + str(483 if src == "img/p3.jpg" else 645) + '" loading="lazy"></figure>')
+            '" width="860" height="' + str(483 if src == "img/p3.jpg" else 645) + '"></figure>')
 
 # ------------------------------------------------------------------------------ HOME
 home_cta_band = ('<section class="ctaband"><div class="inner"><h2>Ready when you are</h2>'
