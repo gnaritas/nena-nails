@@ -56,7 +56,8 @@ const server = http.createServer((req, res) => {
     const tag = (u.searchParams.get('t') || '').slice(0, 80);
     const safe = TAG_RE.test(tag) ? tag : 'untagged';
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'na';
-    console.log(`OPEN ${safe} ip=${ip} ts=${new Date().toISOString()}`);
+    // canonical OPEN JSON line = funnel_aggregate format (t_cad1f16e 2026-11-28)
+    console.log("OPEN " + "nena-nails" + " " + JSON.stringify({ t: safe, ip: ip, ua: (req.headers["user-agent"] || "").slice(0, 60), ts: new Date().toISOString() }));
     res.writeHead(200, {
       'Content-Type': 'image/gif', 'Content-Length': PX.length,
       'Cache-Control': 'no-cache, no-store, no-transform', 'X-Robots-Tag': 'noindex',
@@ -64,6 +65,11 @@ const server = http.createServer((req, res) => {
     return res.end(PX);
   }
 
+  // canonical CLICK line: funnel_aggregate parses CLICK <label> {json}; c = utm_content (t_cad1f16e 2026-11-28)
+  if ((req.url || "").indexOf("utm_") !== -1 && (req.method === "GET" || req.method === "HEAD")) {
+    const cq = u.searchParams;
+    console.log("CLICK " + "nena-nails" + " " + JSON.stringify({ c: (cq.get("utm_content") || "").slice(0, 120), path: pathname.slice(0, 100), ua: (req.headers["user-agent"] || "").slice(0, 60), ts: new Date().toISOString() }));
+  }
   if (pathname === '/contact' && req.method === 'POST') {
     return readForm(req, res);
   }
