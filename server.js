@@ -43,7 +43,7 @@ function notFound(res) {
 }
 
 // 1x1 transparent GIF
-const PX = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
+const PX = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==', 'base64');
 
 const server = http.createServer((req, res) => {
   let u;
